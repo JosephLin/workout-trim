@@ -1,98 +1,111 @@
-// Renders the app icon: the cyclist inside a trim frame.
-// usage: swift scripts/make-icon.swift <outdir> → combo-<id>.png (1024) + combo-sheet.png
-// The app uses variant 1, copied to Sources/Assets.xcassets/AppIcon.appiconset/icon.png.
+// Draws the app icon: a cyclist in front of activity bars, with dotted cut lines and
+// small scissors trimming off the faded outer bars. Everything is our own strokes and
+// shapes: no SF Symbols or font glyphs, which Apple's license forbids in app icons.
+//
+// usage (from the repo root): swift scripts/make-icon.swift [out.png]
+// Writes a 1024×1024 PNG with no alpha channel (the App Store rejects alpha) to
+// Sources/Assets.xcassets/AppIcon.appiconset/icon.png, or to out.png if given.
 import AppKit
 
-let out = CommandLine.arguments[1]
-let blue = (NSColor(red: 0.00, green: 0.48, blue: 1.00, alpha: 1), NSColor(red: 0.20, green: 0.25, blue: 0.85, alpha: 1))
-let purple = (NSColor(red: 0.69, green: 0.32, blue: 0.87, alpha: 1), NSColor(red: 0.45, green: 0.20, blue: 0.75, alpha: 1))
-let green = (NSColor(red: 0.20, green: 0.78, blue: 0.35, alpha: 1), NSColor(red: 0.10, green: 0.55, blue: 0.25, alpha: 1))
-// id, colors, inward arrows outside the frame?
-let variants: [(String, (NSColor, NSColor), Bool, String)] = [
-    ("1", blue, true, "blue, arrows"),
-    ("2", purple, true, "purple, arrows"),
-    ("3", blue, false, "blue, no arrows"),
-    ("4", green, true, "green, arrows"),
+let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+let out = CommandLine.arguments.count > 1
+    ? URL(fileURLWithPath: CommandLine.arguments[1])
+    : repo.appendingPathComponent("Sources/Assets.xcassets/AppIcon.appiconset/icon.png")
+
+func rgb(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1) -> NSColor { NSColor(red: r, green: g, blue: b, alpha: a) }
+let top = rgb(0.00, 0.48, 1.00), bottom = rgb(0.20, 0.25, 0.85)
+
+typealias Pt = (CGFloat, CGFloat)
+func line(_ pts: [Pt], _ w: CGFloat) {
+    let b = NSBezierPath()
+    b.move(to: NSPoint(x: pts[0].0, y: pts[0].1))
+    for p in pts.dropFirst() { b.line(to: NSPoint(x: p.0, y: p.1)) }
+    b.lineWidth = w; b.lineCapStyle = .round; b.lineJoinStyle = .round
+    b.stroke()
+}
+func dot(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat) { NSBezierPath(ovalIn: NSRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r)).fill() }
+
+// The cyclist: round-capped strokes (width > 0) and filled shapes (width 0).
+// A rider in a tuck whose body is the frame; drawn at 1.18× about (512, 500).
+func stroke(_ pts: [Pt], _ w: CGFloat) -> (CGPath, CGFloat) {
+    let p = CGMutablePath(); p.addLines(between: pts.map { CGPoint(x: $0.0, y: $0.1) }); return (p, w)
+}
+func circle(_ c: Pt, _ r: CGFloat, _ w: CGFloat) -> (CGPath, CGFloat) {
+    (CGPath(ellipseIn: CGRect(x: c.0 - r, y: c.1 - r, width: 2 * r, height: 2 * r), transform: nil), w)
+}
+func R(_ x: CGFloat, _ y: CGFloat) -> Pt { (512 + (x - 512) * 1.18, 500 + (y - 500) * 1.18) }
+let hip = R(458, 560), shoulder = R(570, 600)
+let cyclist: [(CGPath, CGFloat)] = [
+    circle(R(410, 432), 72 * 1.18, 26), circle(R(614, 432), 72 * 1.18, 26),   // wheels
+    stroke([hip, R(410, 432)], 26),                                         // seat stay
+    stroke([R(604, 532), R(614, 432)], 26),                                 // fork
+    stroke([hip, R(548, 516), R(508, 436)], 46),                            // leg
+    stroke([shoulder, R(604, 532)], 34),                                    // arm
+    stroke([hip, shoulder], 62),                                            // torso
+    circle(R(628, 650), 46, 0),                                             // head
 ]
 
-func bitmap(_ w: Int, _ h: Int, _ draw: () -> Void) -> Data {
-    let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: w, pixelsHigh: h, bitsPerSample: 8,
-                               samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB,
-                               bytesPerRow: 0, bitsPerPixel: 0)!
-    rep.size = NSSize(width: w, height: h)
-    NSGraphicsContext.saveGraphicsState()
-    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    draw()
-    NSGraphicsContext.restoreGraphicsState()
-    return rep.representation(using: .png, properties: [:])!
+/// Repaints the background gradient in a band around the figure so it separates from
+/// the bars, then draws the figure in white.
+func drawFigure(_ parts: [(CGPath, CGFloat)], halo: CGFloat, gradient: NSGradient) {
+    let ctx = NSGraphicsContext.current!.cgContext
+    for (p, w) in parts {
+        ctx.saveGState()
+        ctx.addPath(p); ctx.setLineWidth(w + halo); ctx.setLineCap(.round); ctx.setLineJoin(.round)
+        ctx.replacePathWithStrokedPath()
+        if w == 0 { ctx.addPath(p) }   // filled shapes clip their interior too
+        ctx.clip()
+        gradient.draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024), angle: -90)
+        ctx.restoreGState()
+    }
+    ctx.setFillColor(.white); ctx.setStrokeColor(.white); ctx.setLineCap(.round); ctx.setLineJoin(.round)
+    for (p, w) in parts {
+        ctx.addPath(p)
+        if w == 0 { ctx.fillPath() } else { ctx.setLineWidth(w); ctx.strokePath() }
+    }
 }
 
-/// Draws in a 1024-unit design space scaled into r.
-func drawIcon(_ c: (NSColor, NSColor), arrows: Bool, in r: NSRect) {
-    NSGradient(starting: c.0, ending: c.1)!.draw(in: r, angle: -90)
-    let k = r.width / 1024
-    func R(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat) -> NSRect {
-        NSRect(x: r.minX + x * k, y: r.minY + y * k, width: w * k, height: h * k)
+/// Small scissors pointing up the cut line, blades open around it, finger rings below.
+func scissors(x: CGFloat, pivotY y: CGFloat) {
+    for side in [CGFloat(-1), 1] {
+        let open: CGFloat = 0.28, ring: CGFloat = 0.62
+        line([(x - side * sin(open) * 9, y - cos(open) * 9), (x + side * sin(open) * 58, y + cos(open) * 58)], 12)  // blade
+        line([(x, y), (x - side * sin(ring) * 30, y - cos(ring) * 30)], 10)                                         // shank
+        let rc = (x - side * sin(ring) * 48, y - cos(ring) * 48)
+        let o = NSBezierPath(ovalIn: NSRect(x: rc.0 - 16, y: rc.1 - 16, width: 32, height: 32))
+        o.lineWidth = 10; o.stroke()                                                                                 // finger ring
     }
-    func P(_ x: CGFloat, _ y: CGFloat) -> NSPoint { NSPoint(x: r.minX + x * k, y: r.minY + y * k) }
+}
+
+/// Draws in a 1024×1024 space with y up.
+func drawIcon() {
+    let background = NSGradient(starting: top, ending: bottom)!
+    background.draw(in: NSRect(x: 0, y: 0, width: 1024, height: 1024), angle: -90)
+
+    // Bars: the middle five are kept, the outer two are trimmed away.
+    let heights: [CGFloat] = [190, 260, 340, 280, 400, 320, 220]
+    let bw: CGFloat = 66, gap: CGFloat = 70, x0 = (1024 - (7 * bw + 6 * gap)) / 2, base: CGFloat = 316
+    for (i, h) in heights.enumerated() {
+        rgb(1, 1, 1, (1...5).contains(i) ? 0.42 : 0.16).set()
+        NSBezierPath(roundedRect: NSRect(x: x0 + CGFloat(i) * (bw + gap), y: base, width: bw, height: h), xRadius: 18, yRadius: 18).fill()
+    }
+
+    // Cut lines in the gaps either side of the kept bars, with scissors at the bottom.
     NSColor.white.set()
-
-    // Trim frame: thick side handles, thinner top/bottom edges (like a video trim bar).
-    let fx: CGFloat = arrows ? 236 : 176, fw: CGFloat = 1024 - 2 * fx
-    let fy: CGFloat = 282, fh: CGFloat = 460
-    let handle: CGFloat = 64, edge: CGFloat = 26
-    let outer = NSBezierPath(roundedRect: R(fx, fy, fw, fh), xRadius: 48 * k, yRadius: 48 * k)
-    let inner = NSBezierPath(roundedRect: R(fx + handle, fy + edge, fw - 2 * handle, fh - 2 * edge), xRadius: 14 * k, yRadius: 14 * k)
-    outer.append(inner.reversed)
-    outer.fill()
-    // Grip notches in the handles, in the background colour.
-    c.1.withAlphaComponent(0.55).set()
-    for hx in [fx + handle / 2, fx + fw - handle / 2] {
-        NSBezierPath(roundedRect: R(hx - 6, fy + fh / 2 - 60, 12, 120), xRadius: 6 * k, yRadius: 6 * k).fill()
-    }
-    NSColor.white.set()
-
-    if arrows {
-        for (tipX, dir) in [(fx - 34, CGFloat(1)), (1024 - fx + 34, CGFloat(-1))] {
-            let p = NSBezierPath()
-            p.move(to: P(tipX, 512)); p.line(to: P(tipX - dir * 92, 512 + 62)); p.line(to: P(tipX - dir * 92, 512 - 62)); p.close()
-            p.lineJoinStyle = .round; p.lineWidth = 20 * k
-            p.fill(); p.stroke()
-        }
+    for x in [x0 + bw + gap / 2, x0 + 6 * bw + 5 * gap + gap / 2] {
+        for y in stride(from: CGFloat(320), through: 770, by: 30) { dot(x, y, 8) }
+        scissors(x: x, pivotY: 258)
     }
 
-    // Cyclist inside the frame.
-    let cfg = NSImage.SymbolConfiguration(pointSize: 400, weight: .semibold).applying(.init(paletteColors: [.white]))
-    if let img = NSImage(systemSymbolName: "figure.outdoor.cycle", accessibilityDescription: nil)?.withSymbolConfiguration(cfg) {
-        let iw = fw - 2 * handle, ih = fh - 2 * edge
-        let s = img.size, scale = min(iw * 0.9 / s.width, ih * 0.9 / s.height)
-        let w = s.width * scale, h = s.height * scale
-        img.draw(in: R(512 - w / 2, 512 - h / 2, w, h))
-    }
+    drawFigure(cyclist, halo: 28, gradient: background)
 }
 
-for (id, c, arrows, _) in variants {
-    try! bitmap(1024, 1024) { drawIcon(c, arrows: arrows, in: NSRect(x: 0, y: 0, width: 1024, height: 1024)) }
-        .write(to: URL(fileURLWithPath: "\(out)/combo-\(id).png"))
-}
-
-let tile: CGFloat = 220, pad: CGFloat = 40, label: CGFloat = 50, small: CGFloat = 60
-let cols = variants.count
-let W = CGFloat(cols) * (tile + pad) + pad, H = tile + small + pad * 3 + label
-try! bitmap(Int(W), Int(H)) {
-    NSColor.white.setFill(); NSRect(x: 0, y: 0, width: W, height: H).fill()
-    for (i, (id, c, arrows, name)) in variants.enumerated() {
-        let x = pad + CGFloat(i) * (tile + pad)
-        let rect = NSRect(x: x, y: H - pad - tile, width: tile, height: tile)
-        for (rr, rad) in [(rect, tile * 0.225), (NSRect(x: x + (tile - small) / 2, y: rect.minY - label - small, width: small, height: small), small * 0.225)] {
-            NSGraphicsContext.saveGraphicsState()
-            NSBezierPath(roundedRect: rr, xRadius: rad, yRadius: rad).addClip()
-            drawIcon(c, arrows: arrows, in: rr)
-            NSGraphicsContext.restoreGraphicsState()
-        }
-        let text = "\(id)  \(name)" as NSString
-        let attrs: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 19, weight: .medium), .foregroundColor: NSColor.black]
-        let ts = text.size(withAttributes: attrs)
-        text.draw(at: NSPoint(x: x + (tile - ts.width) / 2, y: rect.minY - 36), withAttributes: attrs)
-    }
-}.write(to: URL(fileURLWithPath: "\(out)/combo-sheet.png"))
+// Opaque RGB context, so the PNG has no alpha channel.
+let ctx = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 0,
+                    space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
+drawIcon()
+let dest = CGImageDestinationCreateWithURL(out as CFURL, "public.png" as CFString, 1, nil)!
+CGImageDestinationAddImage(dest, ctx.makeImage()!, nil)
+precondition(CGImageDestinationFinalize(dest), "couldn't write \(out.path)")
+print(out.path)
