@@ -18,7 +18,12 @@ what it is and why it works this way; `TASKS.md` is the live queue.
   `project.yml`, so forks can override it.
 - App Store build: `scripts/archive.sh` (outside the sandbox, Apple account signed into
   Xcode) archives and exports an upload-ready `.ipa` to `data/out/archive/`. It uploads
-  nothing. Version and build number are in `project.yml`; bump the build per upload.
+  nothing. Version and build number are in `project.yml`; bump the build per local upload
+  (cloud builds number themselves).
+- Release: `git push origin main:release` makes Xcode Cloud archive and upload
+  (`ci_scripts/ci_post_clone.sh` generates the project and signing). Setup, the
+  workflow settings and the build number: `docs/release.md`. `scripts/archive.sh`
+  is the local fallback.
 - App Store listing, screenshot steps and the submit checklist: `docs/app-store.md`.
   Launch with `-screenshots` to hide the demo button; `scripts/no-alpha.swift` strips
   alpha from simulator screenshots.
