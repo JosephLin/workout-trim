@@ -15,7 +15,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 4 | Make the repo public | GitHub settings | done: public 2026-11-29 | | |
 | 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | done: live at josephlin.github.io/workout-trim | privacy-pages | #4 |
 | 6 | App Store listing + upload | App Store Connect | waiting on Joseph: create app record, upload from Organizer, submit (checklist in `docs/app-store.md`) | app-store-listing | #5 |
-| 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | active | v1-app-fixes | |
+| 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | done: merged | v1-app-fixes | #6 |
 
 ## Details
 
