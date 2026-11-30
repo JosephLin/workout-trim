@@ -73,7 +73,7 @@ Forgot to end a workout? Workout Trim saves a trimmed copy of it to Apple Health
 
 HOW IT WORKS
 • Pick a recent workout.
-• Set a new start and end by dragging on the speed chart or with the sliders. The map shows the part of the route you keep in green.
+• Set a new start and end by dragging the red lines on the speed chart, then fine-tune them in 10-second steps. The map shows the part of the route you keep in green.
 • Check the new duration, distance and active energy, then tap Save trimmed copy.
 
 WHAT THE COPY KEEPS
@@ -148,9 +148,9 @@ Workout Trim saves a trimmed copy of a workout in Apple Health, for when a worko
 The app writes to HealthKit only when the user taps "Save trimmed copy", and then writes exactly one new workout with its route, samples and pause/lap events from the chosen range. It never edits or deletes the original workout or any other data; HealthKit doesn't allow one app to change another app's workouts. The app has no account and makes no network connections of its own. The route map uses Apple Maps.
 
 How to test:
-1. On the test device, have a recorded workout with a route in Apple Health, for example an Outdoor Walk or Outdoor Cycle recorded on Apple Watch, or a workout added with any workout app that saves routes to Apple Health. Workouts without a route also work, but show only the sliders, without the speed chart and map.
+1. On the test device, have a recorded workout with a route in Apple Health, for example an Outdoor Walk or Outdoor Cycle recorded on Apple Watch, or a workout added with any workout app that saves routes to Apple Health. Workouts without a route also work, but show sliders instead of the speed chart, and no map.
 2. Open Workout Trim and allow Health access. Workouts from the last 60 days are listed.
-3. Tap a workout. Drag on the speed chart, or use the sliders, to move the start or end. The "Trimmed workout" section shows the new duration and distance.
+3. Tap a workout. Drag the red lines on the speed chart to move the start or end, or use the Start and End steppers. The "Trimmed workout" section shows the new duration and distance.
 4. Tap "Save trimmed copy". A new workout from Workout Trim appears in the list and in the Health app; the original is unchanged.
 ```
 
@@ -163,8 +163,8 @@ accepts 1260 × 2736, 1290 × 2796 or 1320 × 2868 for the "iPhone with Dynamic 
 
 | File | Shows |
 |---|---|
-| `1-trim.png` | Trim screen: speed chart with a trim from 5:00 to 60:00, new duration 50m |
-| `2-route.png` | Map with the kept part in green, Save button |
+| `1-trim.png` | Trim screen: speed chart with the red lines at 5:00 and 60:00, and the map with the kept part in green |
+| `2-route.png` | "Trimmed workout" totals (new duration 50m) and the Save button |
 | `3-saved.png` | After saving: "Saved: 50m, 577 route points" |
 | `4-list.png` | Workout list with the original (1h 25m) and the copy (50m) |
 | `5-copy.png` | The copy reopened: 50m, 577 of 577 route points |
@@ -173,7 +173,7 @@ To redo them:
 
 1. `xcrun simctl status_bar <UDID> override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --dataNetwork wifi`
 2. Build and run in a 6.9-inch simulator, allow Health access, tap **Add demo ride**,
-   then trim the ride to 5:00–60:00 and save.
+   then drag the red lines to trim the ride to 5:00–60:00 and save.
 3. Relaunch with `xcrun simctl launch <UDID> com.josephlin.WorkoutTrim -screenshots`,
    which hides the simulator-only **Add demo ride** button.
 4. Capture each screen with `xcrun simctl io <UDID> screenshot data/work/<name>.png`,
