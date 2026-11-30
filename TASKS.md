@@ -4,14 +4,14 @@ Main session is the only writer. Status comes from PRs.
 
 Goal for this round (2026-11-29): open-source the repo (MIT), then ship v1 free on
 the App Store. v1 is the smallest version that passes review and is correct for
-strangers' workouts. Not in v1: trimming the start, deleting a copy from inside the
-app, multisport workouts, effort score.
+strangers' workouts. Not in v1: deleting a copy from inside the app, multisport
+workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 
 | # | Task | Area (files) | Status | Session | PR |
 |---|------|--------------|--------|---------|----|
-| 1 | v1 app fixes | `Sources/WorkoutTrimApp.swift`, `project.yml`, tests | active | | |
-| 2 | App icon without SF Symbols | `scripts/make-icon.swift`, `Sources/Assets.xcassets/` | active | | |
-| 3 | Open-source docs | `README.md`, `LICENSE` | active | | |
+| 1 | v1 app fixes + trim start | `Sources/WorkoutTrimApp.swift`, `project.yml`, `Config/`, tests | active | v1-app-fixes | |
+| 2 | App icon without SF Symbols | `scripts/make-icon.swift`, `Sources/Assets.xcassets/` | active | app-icon | |
+| 3 | Open-source docs | `README.md`, `LICENSE`, `docs/images/` | active | oss-docs | |
 | 4 | Make the repo public | GitHub settings | queued: after 3 merges; Joseph flips it | | |
 | 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | queued: after 4 | | |
 | 6 | App Store listing + upload | App Store Connect | queued: after 1, 2, 5 | | |
@@ -22,7 +22,8 @@ app, multisport workouts, effort score.
    that fall before the cut, so the copy's duration matches the original's
    (moving time, not elapsed). Add `ITSAppUsesNonExemptEncryption = NO`. Make the
    signing team overridable so forks can build. Move the trimming logic out of the
-   view and unit-test it against hand-computed values.
+   view and unit-test it against hand-computed values. Also trim the start: the user
+   picks a start and an end; the copy covers that range.
    Review: full, main model (writes health data).
 2. **App icon.** Redraw the cyclist in the trim frame (current icon, variant 1) as
    our own vector shape, with no alpha channel. Show Joseph options; he picks.
@@ -38,6 +39,11 @@ app, multisport workouts, effort score.
    request. Archive and upload; Joseph submits.
 
 ## Open questions
+
+- Joseph's own ride: the original is deleted, so its pause events are gone. If the
+  ride had pauses, the copy counts them as workout time. Possible fix: infer pauses
+  from gaps in the copy's route and re-save it (the app may replace its own
+  copies). Waiting on Joseph to decide.
 
 - App name: "Workout Trim" may be taken on the App Store; check when creating the
   listing (task 6).
