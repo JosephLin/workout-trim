@@ -14,7 +14,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 3 | Open-source docs | `README.md`, `LICENSE`, `docs/images/` | done: merged | oss-docs | #1 |
 | 4 | Make the repo public | GitHub settings | done: public 2026-11-29 | | |
 | 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | done: live at josephlin.github.io/workout-trim | privacy-pages | #4 |
-| 6 | App Store listing + upload | App Store Connect | waiting on Joseph: paste listing, attach screenshots, pick build 1.0 (2), submit (checklist in `docs/app-store.md`) | app-store-listing | #5 |
+| 6 | App Store listing + upload | App Store Connect | submitted 2026-11-30: 1.0 (2) Waiting for Review; automatic release; 174 countries (no China), Mac off | app-store-listing | #5 |
 | 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | done: merged | v1-app-fixes | #6 |
 | 8 | Map stays put while dragging | `Sources/WorkoutTrimApp.swift` | done: merged, steady on device | v1-app-fixes | #7 |
 | 9 | Xcode Cloud release workflow | `ci_scripts/`, `docs/release.md`, App Store Connect | done: build 2 green, 1.0 (2) Ready to Submit in TestFlight | xcode-cloud | #8, #9 |
@@ -63,6 +63,11 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
    Review: main reads the diff.
 
 ## Open questions
+
+- `docs/app-store.md` is stale on screenshots: App Store Connect now requires the
+  6.1"/6.3" set (1206 × 2622; copies in `data/out/app-store/screenshots-6.3/`), and
+  the 6.9" set is optional. Vision Pro shows the iPhone app as compatible and is on;
+  Joseph hasn't decided whether to keep it.
 
 - Joseph's own ride: the original is deleted, so its pause events are gone. If the
   ride had pauses, the copy counts them as workout time. Possible fix: infer pauses
