@@ -14,3 +14,8 @@ DerivedData/
 
 # Personal signing overrides (see Config/Local.xcconfig.example)
 Config/Local.xcconfig
+
+# Assets outside git (see data/README.md and ~/Projects/CLAUDE.md §2)
+/data/*
+!/data/README.md
+!/data/.syncignore

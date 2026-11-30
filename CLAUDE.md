@@ -16,6 +16,12 @@ what it is and why it works this way; `TASKS.md` is the live queue.
   bundle ID, and the Apple account signed into Xcode, which a sandboxed shell can't
   see, so run it outside the sandbox. Signing lives only in `Config/`, never in
   `project.yml`, so forks can override it.
+- App Store build: `scripts/archive.sh` (outside the sandbox, Apple account signed into
+  Xcode) archives and exports an upload-ready `.ipa` to `data/out/archive/`. It uploads
+  nothing. Version and build number are in `project.yml`; bump the build per upload.
+- App Store listing, screenshot steps and the submit checklist: `docs/app-store.md`.
+  Launch with `-screenshots` to hide the demo button; `scripts/no-alpha.swift` strips
+  alpha from simulator screenshots.
 - Check by hand in the simulator: **Add demo ride** (simulator-only button) saves a
   60 min ride (with a 5 min pause at 20:00 and a 2 min motion pause at 40:00) plus a
   30 min drive. Trim it to 5:00–60:00, save, then reopen the copy and check that its
