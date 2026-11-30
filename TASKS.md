@@ -15,6 +15,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 4 | Make the repo public | GitHub settings | done: public 2026-11-29 | | |
 | 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | done: live at josephlin.github.io/workout-trim | privacy-pages | #4 |
 | 6 | App Store listing + upload | App Store Connect | waiting on Joseph: create app record, upload from Organizer, submit (checklist in `docs/app-store.md`) | app-store-listing | #5 |
+| 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | active | v1-app-fixes | |
 
 ## Details
 
@@ -37,6 +38,13 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 6. **Listing.** Name, description, screenshots, App Privacy label "Data Not
    Collected", review note explaining that the copy is written at the user's
    request. Archive and upload; Joseph submits.
+
+7. **Trim screen polish** (Joseph, 2026-11-30). The red lines are draggable, so drop
+   the two sliders and change the hint to "drag the red lines…". Move the map up to
+   right after the chart section, so the trim shows in a second view while dragging.
+   Keep the ± steppers for fine-tuning; workouts without a route keep the sliders,
+   since they have no chart. Update the listing text that mentions sliders and retake
+   the screenshots before Joseph submits. Review: main reads the diff.
 
 ## Open questions
 
