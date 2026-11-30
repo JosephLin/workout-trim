@@ -11,18 +11,22 @@ code and the [privacy policy](https://josephlin.github.io/workout-trim/privacy.h
    - Platform: iOS. Name: see [Name](#name). Primary language: English (U.S.).
    - Bundle ID: `com.josephlin.WorkoutTrim`. It already exists in the developer
      portal, since Xcode registered it for device builds; pick it from the menu.
-   - SKU: `workout-trim`. User access: Full Access.
+   - SKU: `workouttrim` (what the record uses). User access: Full Access.
 2. **Paste the listing.** On the 1.0 version page: promotional text, description,
    keywords, support URL, copyright. Under App Information: subtitle, category,
    privacy policy URL. Under Pricing and Availability: Free, all countries.
-3. **Upload the build.** Xcode has no Apple account signed in right now, and an App
-   Store export needs one. Sign in at Xcode → Settings → Accounts, then either:
-   - Organizer (simplest): `open data/out/archive/WorkoutTrim.xcarchive` adds it to
-     Xcode's Organizer. Select it → **Distribute App** → **App Store Connect** →
-     **Upload**, and keep the defaults (automatic signing). Or:
-   - run `scripts/archive.sh`, which rebuilds and exports
-     `data/out/archive/export/WorkoutTrim.ipa`, then drag that `.ipa` into the
-     Transporter app and click **Deliver**.
+3. **Upload the build.** Once the Xcode Cloud Release workflow exists (one-time
+   setup in [release.md](release.md)), uploading is
+   `git push origin main:release`: Xcode Cloud archives and sends the build to App
+   Store Connect.
+
+   Local fallback, if Xcode Cloud is unavailable: sign in at Xcode → Settings →
+   Accounts, run `scripts/archive.sh`, which exports
+   `data/out/archive/export/WorkoutTrim.ipa`, then either open
+   `data/out/archive/WorkoutTrim.xcarchive` in Xcode's Organizer → **Distribute
+   App** → **App Store Connect** → **Upload**, or drag the `.ipa` into Transporter
+   and click **Deliver**. Bump `CURRENT_PROJECT_VERSION` first if the build number
+   is already taken.
 
    The build shows up under TestFlight after processing, usually 10–30 minutes.
    Export compliance is already answered in the build
