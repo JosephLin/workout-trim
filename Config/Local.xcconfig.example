@@ -1,0 +1,8 @@
+// Copy to Config/Local.xcconfig (gitignored) and fill in your own values.
+// DEVELOPMENT_TEAM: your 10-character Team ID (Xcode > Settings > Accounts, or
+//   developer.apple.com > Membership). Needed to build for a device.
+// PRODUCT_BUNDLE_IDENTIFIER: a reverse-DNS ID you own. Changing it later makes a
+//   different app, with its own Health permissions.
+
+DEVELOPMENT_TEAM = ABCDE12345
+PRODUCT_BUNDLE_IDENTIFIER = com.yourname.WorkoutTrim
