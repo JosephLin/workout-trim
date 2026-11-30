@@ -17,6 +17,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 6 | App Store listing + upload | App Store Connect | waiting on Joseph: create app record, upload from Organizer, submit (checklist in `docs/app-store.md`) | app-store-listing | #5 |
 | 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | done: merged | v1-app-fixes | #6 |
 | 8 | Map stays put while dragging | `Sources/WorkoutTrimApp.swift` | done: merged, steady on device | v1-app-fixes | #7 |
+| 9 | Xcode Cloud release workflow | `ci_scripts/`, `docs/release.md`, App Store Connect | active | xcode-cloud | |
 
 ## Details
 
@@ -52,6 +53,14 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
    mostly blank while you drag. Keep the map and its camera fixed (framing the whole
    route); only the start/end markers and the green/grey split should move.
    Review: main reads the diff, Joseph checks on device.
+
+9. **Xcode Cloud** (Joseph, 2026-11-30), like solarigraph: `ci_post_clone.sh` installs
+   xcodegen, writes `Config/Local.xcconfig` from workflow env vars (team, bundle ID),
+   generates. Release workflow: branch `release` → Archive iOS → Distribution
+   Preparation App Store Connect, so `git push origin main:release` ships. Main
+   creates the ASC app record in Chrome; Joseph creates the first workflow in Xcode
+   (the GitHub grant only happens there); main then edits it in ASC.
+   Review: main reads the diff.
 
 ## Open questions
 
