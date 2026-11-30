@@ -17,7 +17,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 6 | App Store listing + upload | App Store Connect | waiting on Joseph: paste listing, attach screenshots, pick build 1.0 (2), submit (checklist in `docs/app-store.md`) | app-store-listing | #5 |
 | 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | done: merged | v1-app-fixes | #6 |
 | 8 | Map stays put while dragging | `Sources/WorkoutTrimApp.swift` | done: merged, steady on device | v1-app-fixes | #7 |
-| 9 | Xcode Cloud release workflow | `ci_scripts/`, `docs/release.md`, App Store Connect | done: build 2 green, 1.0 (2) Ready to Submit in TestFlight; docs follow-up active | xcode-cloud | #8 |
+| 9 | Xcode Cloud release workflow | `ci_scripts/`, `docs/release.md`, App Store Connect | done: build 2 green, 1.0 (2) Ready to Submit in TestFlight | xcode-cloud | #8, #9 |
 
 ## Details
 
