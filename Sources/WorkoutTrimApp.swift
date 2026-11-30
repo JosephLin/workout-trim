@@ -274,6 +274,12 @@ struct TrimView: View {
     }
     func part(_ t: Date) -> String { t < newStart ? "Before" : t > newEnd ? "After" : "Kept" }
     var keptRoute: [CLLocation] { plan.route.map { route[$0] } }
+    /// The whole route's bounds plus a margin, for the map's fixed camera.
+    var routeRect: MKMapRect {
+        let r = route.reduce(MKMapRect.null) { $0.union(MKMapRect(origin: MKMapPoint($1.coordinate), size: MKMapSize())) }
+        let pad = max(r.width, r.height) * 0.25
+        return r.insetBy(dx: -pad, dy: -pad)
+    }
 
     /// Speed points for the chart, downsampled to ~400.
     var speedPoints: [(Date, Double)] {
@@ -330,14 +336,18 @@ struct TrimView: View {
             if !route.isEmpty {
                 Section("Route (green = kept)") {
                     // Not interactive, so a drag that starts on the map scrolls the page.
-                    Map(interactionModes: []) {
-                        MapPolyline(coordinates: route.filter { $0.timestamp < newStart }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
-                        MapPolyline(coordinates: route.filter { $0.timestamp > newEnd }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
-                        MapPolyline(coordinates: keptRoute.map(\.coordinate)).stroke(.green, lineWidth: 4)
+                    // The camera is set once to the whole route, so it doesn't move while the lines are dragged.
+                    Map(initialPosition: .rect(routeRect), interactionModes: []) {
+                        // MapPolyline doesn't redraw when its coordinates change, so the polylines are
+                        // keyed on the offsets: only they rebuild, not the whole map.
+                        ForEach([[startOffset, endOffset]], id: \.self) { _ in
+                            MapPolyline(coordinates: route.filter { $0.timestamp < newStart }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
+                            MapPolyline(coordinates: route.filter { $0.timestamp > newEnd }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
+                            MapPolyline(coordinates: keptRoute.map(\.coordinate)).stroke(.green, lineWidth: 4)
+                        }
                         if let first = keptRoute.first { Marker("Start", coordinate: first.coordinate).tint(.green) }
                         if let last = keptRoute.last { Marker("End", coordinate: last.coordinate).tint(.red) }
                     }
-                    .id([startOffset, endOffset])  // MapPolyline doesn't redraw when its coordinates change
                     .allowsHitTesting(false)
                     .frame(height: 260)
                 }

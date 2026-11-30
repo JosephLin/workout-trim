@@ -43,9 +43,12 @@ what it is and why it works this way; `TASKS.md` is the live queue.
 
 ## Verified findings — don't "fix" these
 
-- `MapPolyline` doesn't redraw when its coordinates change, so the map has
-  `.id([startOffset, endOffset])` to force a rebuild. Without it, the green "kept" line stays at
-  full length.
+- `MapPolyline` doesn't redraw when its coordinates change, so the polylines sit in a
+  `ForEach` keyed on `[startOffset, endOffset]`, which rebuilds only them. Don't put
+  `.id` on the whole `Map`: that reloads the tiles on every drag step (simulator,
+  2026-11-30: 5 of 13 frames mid-drag were a blank grid; 0 of 41 with the `ForEach`).
+  The camera is fixed to the whole route (`initialPosition`, 25% margin), and the
+  `Marker`s move on their own.
 - In Swift Charts, a per-point `.foregroundStyle` on one `LineMark` series colors
   the whole line. Kept and cut segments are separate series (`series:`), and the two
   cut parts are separate too, or the grey line jumps across the kept part.
