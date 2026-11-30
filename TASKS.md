@@ -9,12 +9,12 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 
 | # | Task | Area (files) | Status | Session | PR |
 |---|------|--------------|--------|---------|----|
-| 1 | v1 app fixes + trim start | `Sources/WorkoutTrimApp.swift`, `project.yml`, `Config/`, tests | review done: fixing finding 1 (elevation/METs metadata), then one re-check | v1-app-fixes | #3 |
+| 1 | v1 app fixes + trim start | `Sources/WorkoutTrimApp.swift`, `project.yml`, `Config/`, tests | done: merged | v1-app-fixes | #3 |
 | 2 | App icon without SF Symbols | `scripts/make-icon.swift`, `Sources/Assets.xcassets/` | waiting on Joseph: pick a cyclist | app-icon | |
-| 3 | Open-source docs | `README.md`, `LICENSE`, `docs/images/` | after #3 merges: update wording + screenshot for start trimming | oss-docs | #1 |
+| 3 | Open-source docs | `README.md`, `LICENSE`, `docs/images/` | updating wording + screenshot for start trimming | oss-docs | #1 |
 | 4 | Make the repo public | GitHub settings | queued: after 3 merges; Joseph flips it | | |
 | 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | queued: after 4 | | |
-| 6 | App Store listing + upload | App Store Connect | queued: after 1, 2, 5 | | |
+| 6 | App Store listing + upload | App Store Connect | queued: after 2, 5 | | |
 
 ## Details
 
