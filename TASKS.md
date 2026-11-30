@@ -12,8 +12,8 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 1 | v1 app fixes + trim start | `Sources/WorkoutTrimApp.swift`, `project.yml`, `Config/`, tests | done: merged | v1-app-fixes | #3 |
 | 2 | App icon without SF Symbols | `scripts/make-icon.swift`, `Sources/Assets.xcassets/` | done: merged | app-icon | #2 |
 | 3 | Open-source docs | `README.md`, `LICENSE`, `docs/images/` | done: merged | oss-docs | #1 |
-| 4 | Make the repo public | GitHub settings | waiting on Joseph: flip it | | |
-| 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | queued: after 4 | | |
+| 4 | Make the repo public | GitHub settings | done: public 2026-11-29 | | |
+| 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | active | privacy-pages | |
 | 6 | App Store listing + upload | App Store Connect | queued: after 5 | | |
 
 ## Details
