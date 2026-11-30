@@ -9,7 +9,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 
 | # | Task | Area (files) | Status | Session | PR |
 |---|------|--------------|--------|---------|----|
-| 1 | v1 app fixes + trim start | `Sources/WorkoutTrimApp.swift`, `project.yml`, `Config/`, tests | in review (fresh, main model) | v1-app-fixes | #3 |
+| 1 | v1 app fixes + trim start | `Sources/WorkoutTrimApp.swift`, `project.yml`, `Config/`, tests | review done: fixing finding 1 (elevation/METs metadata), then one re-check | v1-app-fixes | #3 |
 | 2 | App icon without SF Symbols | `scripts/make-icon.swift`, `Sources/Assets.xcassets/` | waiting on Joseph: pick a cyclist | app-icon | |
 | 3 | Open-source docs | `README.md`, `LICENSE`, `docs/images/` | after #3 merges: update wording + screenshot for start trimming | oss-docs | #1 |
 | 4 | Make the repo public | GitHub settings | queued: after 3 merges; Joseph flips it | | |
@@ -44,6 +44,11 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
   ride had pauses, the copy counts them as workout time. Possible fix: infer pauses
   from gaps in the copy's route and re-save it (the app may replace its own
   copies). Waiting on Joseph to decide.
+
+- Review notes on #3, deferred (not v1 blockers): samples that straddle a cut are
+  dropped, so long single-sample imports (Strava, Zwift, Peloton) trim to 0 distance;
+  the end slider snaps to 10 s steps; motion-pause duration rule is unverified on
+  real Watch data.
 
 - App name: "Workout Trim" may be taken on the App Store; check when creating the
   listing (task 6).
