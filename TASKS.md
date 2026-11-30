@@ -16,6 +16,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 5 | Privacy policy + support pages | `docs/` (GitHub Pages) | done: live at josephlin.github.io/workout-trim | privacy-pages | #4 |
 | 6 | App Store listing + upload | App Store Connect | waiting on Joseph: create app record, upload from Organizer, submit (checklist in `docs/app-store.md`) | app-store-listing | #5 |
 | 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | done: merged | v1-app-fixes | #6 |
+| 8 | Map stays put while dragging | `Sources/WorkoutTrimApp.swift` | active | v1-app-fixes | |
 
 ## Details
 
@@ -45,6 +46,12 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
    Keep the ± steppers for fine-tuning; workouts without a route keep the sliders,
    since they have no chart. Update the listing text that mentions sliders and retake
    the screenshots before Joseph submits. Review: main reads the diff.
+
+8. **Map stays put while dragging** (Joseph, 2026-11-30, on device). The whole map
+   rebuilds on every drag step because of `.id([startOffset, endOffset])`, so it's
+   mostly blank while you drag. Keep the map and its camera fixed (framing the whole
+   route); only the start/end markers and the green/grey split should move.
+   Review: main reads the diff, Joseph checks on device.
 
 ## Open questions
 
