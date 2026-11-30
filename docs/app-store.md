@@ -1,6 +1,6 @@
 # App Store listing
 
-What to paste into App Store Connect for Workout Trim v1 (1.0, build 1). The listing
+What to paste into App Store Connect for Workout Trim v1 (1.0). The listing
 copy below needs Joseph's approval before it goes live. It is checked against the
 code and the [privacy policy](https://josephlin.github.io/workout-trim/privacy.html)
 (2026-11-29).
@@ -15,18 +15,18 @@ code and the [privacy policy](https://josephlin.github.io/workout-trim/privacy.h
 2. **Paste the listing.** On the 1.0 version page: promotional text, description,
    keywords, support URL, copyright. Under App Information: subtitle, category,
    privacy policy URL. Under Pricing and Availability: Free, all countries.
-3. **Upload the build.** Once the Xcode Cloud Release workflow exists (one-time
-   setup in [release.md](release.md)), uploading is
-   `git push origin main:release`: Xcode Cloud archives and sends the build to App
-   Store Connect.
+3. **Upload the build.** Uploading is `git push origin main:release`: the Xcode
+   Cloud Release workflow archives and sends the build to App Store Connect (see
+   [release.md](release.md)). 1.0 (2) went up this way on 30 Nov 2026.
 
-   Local fallback, if Xcode Cloud is unavailable: sign in at Xcode → Settings →
-   Accounts, run `scripts/archive.sh`, which exports
+   **Fallback only**, if Xcode Cloud is unavailable. `scripts/archive.sh` and its
+   output in `data/out/archive/` are not the normal path. Sign in at Xcode →
+   Settings → Accounts, run `scripts/archive.sh`, which exports
    `data/out/archive/export/WorkoutTrim.ipa`, then either open
    `data/out/archive/WorkoutTrim.xcarchive` in Xcode's Organizer → **Distribute
    App** → **App Store Connect** → **Upload**, or drag the `.ipa` into Transporter
-   and click **Deliver**. Bump `CURRENT_PROJECT_VERSION` first if the build number
-   is already taken.
+   and click **Deliver**. Set `CURRENT_PROJECT_VERSION` above the highest build
+   number in App Store Connect first; cloud builds use up numbers too.
 
    The build shows up under TestFlight after processing, usually 10–30 minutes.
    Export compliance is already answered in the build

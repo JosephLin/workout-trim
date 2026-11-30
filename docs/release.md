@@ -15,8 +15,10 @@ cloud and uploads. `scripts/archive.sh` remains the local fallback.
 | Team | `V4J6375GP4` |
 | App ID | `com.josephlin.WorkoutTrim`, registered by Xcode during automatic signing; HealthKit on |
 | ASC app | **Workout Trim**, Apple ID **6841179245**, SKU `workouttrim`, iOS, primary language English (U.S.). Created 30 Nov 2026 from the web |
-| State | iOS 1.0 *Prepare for Submission* |
-| Release workflow | none yet; to be created in Xcode (below) |
+| State | iOS 1.0 *Prepare for Submission*; build **1.0 (2)** in TestFlight, *Ready to Submit* |
+| Xcode Cloud | product id `1cf8f6bc-288a-4f70-894a-d6a23010b2dc`; repository `https://github.com/JosephLin/workout-trim.git`, project `WorkoutTrim.xcodeproj` |
+| Release workflow | **Release**, id `63056439-36ED-45CB-BE11-72B54C494BFC`. Created by Joseph in Xcode on 30 Nov 2026, so the GitHub grant exists |
+| TestFlight groups | none (internal testing has no groups) |
 
 ## What the repo contributes
 
@@ -49,21 +51,38 @@ workflow instead of deleting it.
 The editor may warn that the scheme can't be found in the repository. That's
 expected before the first build.
 
+**Xcode's create flow doesn't set environment variables**, even when you mean to
+add them there (30 Nov 2026). Check them in the workflow editor after creating a
+workflow. Without them `ci_post_clone.sh` writes no `Local.xcconfig`, and the
+archive fails at export with a code-signing error, "Exporting for App Store
+Distribution failed" (build 1 below).
+
 ## The Release workflow
+
+As configured and checked in App Store Connect on 30 Nov 2026:
 
 | Setting | Value |
 | --- | --- |
-| Start condition | Branch Changes, branch `release` |
+| Start conditions | Branch Changes, branch `release`; Manual Start, any branch |
 | Action | Archive, platform iOS, scheme `WorkoutTrim` |
 | Distribution Preparation | **App Store Connect** |
-| Environment variables | `DEVELOPMENT_TEAM` = `V4J6375GP4`, `PRODUCT_BUNDLE_IDENTIFIER` = `com.josephlin.WorkoutTrim` (neither is secret) |
+| Environment | latest Xcode (27.2) and macOS; Clean on |
+| Environment variables | `DEVELOPMENT_TEAM` = `V4J6375GP4`, `PRODUCT_BUNDLE_IDENTIFIER` = `com.josephlin.WorkoutTrim` (neither is secret). Added in the web editor after creation |
 
 **Distribution Preparation defaults to None**, which archives, goes green and
 uploads nothing. If a build succeeds and nothing reaches TestFlight, check this
 first.
 
-`release` shows a warning in the editor until the branch exists on GitHub. It's
-advisory.
+## First builds: 30 Nov 2026
+
+| Build | Trigger | Result |
+| --- | --- | --- |
+| 1 | Manual, `main` @ `4e9afc3`, started by Xcode on creation, before the variables existed | **Failed** after 1 min: code signing, "Exporting for App Store Distribution failed" |
+| 2 | Push of `release` @ `62ff877` (`git push origin main:release`) | **Succeeded**: queued 35 s, ran 4 min, no warnings or errors |
+
+Build 2 reached TestFlight as **1.0 (2)**, *Ready to Submit*, with no Missing
+Compliance prompt, so `ITSAppUsesNonExemptEncryption = NO` works. The build counter
+is per app, so failed build 1 used up number 1.
 
 ## Shipping
 
