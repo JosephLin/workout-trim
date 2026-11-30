@@ -9,12 +9,18 @@ what it is and why it works this way; `TASKS.md` is the live queue.
   truth; the `.xcodeproj` and `Sources/WorkoutTrim.entitlements` are generated and
   gitignored.
 - Simulator build: `xcodebuild -scheme WorkoutTrim -derivedDataPath DerivedData -destination 'generic/platform=iOS Simulator' build`
-- Device build: same with `-destination 'generic/platform=iOS' -allowProvisioningUpdates`.
-  It needs the Apple account signed into Xcode, which a sandboxed shell can't see, so
-  run it outside the sandbox.
+- Unit tests: `xcodebuild test -scheme WorkoutTrim -derivedDataPath DerivedData -destination 'id=<simulator UDID>'`.
+  They compile `Sources/Trim.swift` (the trim logic, no HealthKit) on its own.
+- Device build: same as the simulator build with `-destination 'generic/platform=iOS' -allowProvisioningUpdates`.
+  It needs a `Config/Local.xcconfig` (gitignored; copy the `.example`) with a team and
+  bundle ID, and the Apple account signed into Xcode, which a sandboxed shell can't
+  see, so run it outside the sandbox. Signing lives only in `Config/`, never in
+  `project.yml`, so forks can override it.
 - Check by hand in the simulator: **Add demo ride** (simulator-only button) saves a
-  60 min ride plus a 30 min drive. Cut it at ~8:00 PM, save, then reopen the copy and
-  check that its duration, distance, route points and samples match the kept part.
+  60 min ride (with a 5 min pause at 20:00 and a 2 min motion pause at 40:00) plus a
+  30 min drive. Trim it to 5:00–60:00, save, then reopen the copy and check that its
+  duration is 50 min and its start, distance, route points, samples and events match
+  the kept part.
 - Never install to Joseph's devices; give him the `xcrun devicectl device install app`
   command instead.
 
@@ -32,9 +38,15 @@ what it is and why it works this way; `TASKS.md` is the live queue.
 ## Verified findings — don't "fix" these
 
 - `MapPolyline` doesn't redraw when its coordinates change, so the map has
-  `.id(cutOffset)` to force a rebuild. Without it, the green "kept" line stays at
+  `.id([startOffset, endOffset])` to force a rebuild. Without it, the green "kept" line stays at
   full length.
 - In Swift Charts, a per-point `.foregroundStyle` on one `LineMark` series colors
-  the whole line. Kept and cut segments are separate series (`series:`).
+  the whole line. Kept and cut segments are separate series (`series:`), and the two
+  cut parts are separate too, or the grey line jumps across the kept part.
 - Taps on the chart before the route has loaded do nothing; the overlay only exists
   once there's a route.
+- HKWorkoutBuilder's duration subtracts pause/resume but not motionPaused/motionResumed
+  (simulator, 2026-11-29: 90 min with a 5 min pause and a 2 min motion pause saved as
+  85 min). `TrimPlan.movingTime` matches that; the copy still gets the motion events.
+- A copy may start or end paused (an edge between a pause and its resume); HealthKit
+  accepts both. A start inside a pause gets that pause moved to the new start.

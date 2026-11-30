@@ -11,3 +11,6 @@ Sources/WorkoutTrim.entitlements
 
 # Build output
 DerivedData/
+
+# Personal signing overrides (see Config/Local.xcconfig.example)
+Config/Local.xcconfig

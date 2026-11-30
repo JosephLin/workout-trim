@@ -1,0 +1,8 @@
+// Signing for the WorkoutTrim app target. Neutral defaults so a fork builds for the
+// simulator as-is. To build for a device, copy Local.xcconfig.example to
+// Local.xcconfig (gitignored) and put your own team and bundle ID in it.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.example.WorkoutTrim
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
