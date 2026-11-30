@@ -1,1 +1,3 @@
 title: Workout Trim
+# The App Store listing is for pasting into App Store Connect, not for the site.
+exclude: [app-store.md]

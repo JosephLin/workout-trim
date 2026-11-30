@@ -183,7 +183,12 @@ struct WorkoutList: View {
             .refreshable { await reload() }
             .task { await reload() }
             #if targetEnvironment(simulator)
-            .toolbar { Button("Add demo ride") { Task { await addDemo(); await reload() } } }
+            // `-screenshots` hides the button for App Store screenshots (see docs/app-store.md).
+            .toolbar {
+                if !ProcessInfo.processInfo.arguments.contains("-screenshots") {
+                    Button("Add demo ride") { Task { await addDemo(); await reload() } }
+                }
+            }
             #endif
         }
     }
