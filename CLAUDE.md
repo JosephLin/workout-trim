@@ -51,6 +51,8 @@ what it is and why it works this way; `TASKS.md` is the live queue.
   cut parts are separate too, or the grey line jumps across the kept part.
 - Taps on the chart before the route has loaded do nothing; the overlay only exists
   once there's a route.
+- The route map is non-interactive (`interactionModes: []`, `.allowsHitTesting(false)`)
+  because it sits right under the chart and would otherwise swallow scroll gestures.
 - HKWorkoutBuilder's duration subtracts pause/resume but not motionPaused/motionResumed
   (simulator, 2026-11-29: 90 min with a 5 min pause and a 2 min motion pause saved as
   85 min). `TrimPlan.movingTime` matches that; the copy still gets the motion events.

@@ -316,14 +316,31 @@ struct TrimView: View {
                     }
                     .frame(height: 160)
                 }
-                Slider(value: startBinding, in: 0...max(1, elapsed - 60), step: 10)
+                // With a route, the chart's red lines are the coarse control; without one,
+                // sliders stand in for it.
+                if route.isEmpty { Slider(value: startBinding, in: 0...max(1, elapsed - 60), step: 10) }
                 Stepper("Start at \(newStart.formatted(date: .omitted, time: .standard))", value: startBinding,
                         in: 0...max(1, elapsed - 60), step: 10)
-                Slider(value: endBinding, in: 60...max(61, elapsed), step: 10)
+                if route.isEmpty { Slider(value: endBinding, in: 60...max(61, elapsed), step: 10) }
                 Stepper("End at \(newEnd.formatted(date: .omitted, time: .standard))", value: endBinding,
                         in: 60...max(61, elapsed), step: 10)
             } header: {
-                Text(route.isEmpty ? "New start and end" : "Speed (\(usUnits ? "mph" : "km/h")) · drag to move the start or end")
+                Text(route.isEmpty ? "New start and end" : "Speed (\(usUnits ? "mph" : "km/h")) · drag the red lines to move the start or end")
+            }
+            if !route.isEmpty {
+                Section("Route (green = kept)") {
+                    // Not interactive, so a drag that starts on the map scrolls the page.
+                    Map(interactionModes: []) {
+                        MapPolyline(coordinates: route.filter { $0.timestamp < newStart }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
+                        MapPolyline(coordinates: route.filter { $0.timestamp > newEnd }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
+                        MapPolyline(coordinates: keptRoute.map(\.coordinate)).stroke(.green, lineWidth: 4)
+                        if let first = keptRoute.first { Marker("Start", coordinate: first.coordinate).tint(.green) }
+                        if let last = keptRoute.last { Marker("End", coordinate: last.coordinate).tint(.red) }
+                    }
+                    .id([startOffset, endOffset])  // MapPolyline doesn't redraw when its coordinates change
+                    .allowsHitTesting(false)
+                    .frame(height: 260)
+                }
             }
             let plan = self.plan
             Section("Trimmed workout") {
@@ -341,19 +358,6 @@ struct TrimView: View {
                 if saved, let url = URL(string: "x-apple-health://") { Link("Open Health", destination: url) }
             } footer: {
                 Text("HealthKit doesn't let one app edit or delete another app's workout, so this saves a new copy covering the times above. Delete the original yourself afterwards in the Fitness or Health app.")
-            }
-            if !route.isEmpty {
-                Section("Route (green = kept)") {
-                    Map {
-                        MapPolyline(coordinates: route.filter { $0.timestamp < newStart }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
-                        MapPolyline(coordinates: route.filter { $0.timestamp > newEnd }.map(\.coordinate)).stroke(.gray, lineWidth: 3)
-                        MapPolyline(coordinates: keptRoute.map(\.coordinate)).stroke(.green, lineWidth: 4)
-                        if let first = keptRoute.first { Marker("Start", coordinate: first.coordinate).tint(.green) }
-                        if let last = keptRoute.last { Marker("End", coordinate: last.coordinate).tint(.red) }
-                    }
-                    .id([startOffset, endOffset])  // MapPolyline doesn't redraw when its coordinates change
-                    .frame(height: 260)
-                }
             }
             Section("Original") {
                 LabeledContent("Source", value: workout.sourceRevision.source.name)
