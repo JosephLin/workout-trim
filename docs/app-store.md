@@ -14,7 +14,8 @@ code and the [privacy policy](https://josephlin.github.io/workout-trim/privacy.h
    - SKU: `workouttrim` (what the record uses). User access: Full Access.
 2. **Paste the listing.** On the 1.0 version page: promotional text, description,
    keywords, support URL, copyright. Under App Information: subtitle, category,
-   privacy policy URL. Under Pricing and Availability: Free, all countries.
+   privacy policy URL. Under Pricing and Availability: Free, 174 countries and regions (see
+   [App information](#app-information)).
 3. **Upload the build.** Uploading is `git push origin main:release`: the Xcode
    Cloud Release workflow archives and sends the build to App Store Connect (see
    [release.md](release.md)). 1.0 (2) went up this way on 30 Nov 2026.
@@ -36,13 +37,14 @@ code and the [privacy policy](https://josephlin.github.io/workout-trim/privacy.h
 5. **Answer the age rating.** See [Age rating](#age-rating). Expected result: 4+.
    If App Store Connect asks for regulated medical device status, answer that it
    isn't one.
-6. **Attach screenshots.** Drag `data/out/app-store/screenshots/*.png` (1320 × 2868,
-   6.9-inch) into the iPhone 6.9" slot, in file-name order. App Store Connect scales
-   them down for smaller iPhones.
+6. **Attach screenshots.** App Store Connect required the 6.1"/6.3" iPhone set, not
+   6.9". Drag `data/out/app-store/screenshots-6.3/*.png` (1206 × 2622) into that
+   slot, in file-name order; App Store Connect uses it for all iPhone sizes. The
+   6.9" set is optional and was not uploaded. See [Screenshots](#screenshots).
 7. **Add the App Review note.** See [Note for App Review](#note-for-app-review). Sign-in
    required: no.
-8. **Select the build, then Add for Review → Submit.** Release option: your choice
-   (manual release lets you check the live page first).
+8. **Select the build, then Add for Review → Submit.** Release option: automatic
+   release was chosen. 1.0 (2) was submitted on 30 Nov 2026.
 
 ## Name
 
@@ -70,7 +72,7 @@ Forgot to end a workout? Pick where it really started and ended, and Workout Tri
 
 ## Description
 
-(1,365 of 4,000)
+(1,399 of 4,000)
 
 ```
 Forgot to end a workout? Workout Trim saves a trimmed copy of it to Apple Health, covering only the part you choose. It's for a ride that kept recording through the drive home, or a workout that ran on after you stopped.
@@ -110,7 +112,7 @@ crop,cut,shorten,ride,cycling,bike,run,walk,route,gps,health,fitness,activity,fo
 | Primary category | Health & Fitness |
 | Secondary category | Utilities (optional) |
 | Price | Free (no in-app purchases) |
-| Availability | All countries and regions |
+| Availability | 174 countries and regions; China mainland excluded (it needs extra compliance information). Mac (Apple silicon) availability is off. Apple Vision Pro availability is on; undecided, so revisit it. |
 | Copyright | `2026 Joseph Lin` (matches `LICENSE`) |
 | Privacy policy URL | https://josephlin.github.io/workout-trim/privacy.html |
 | Support URL | https://josephlin.github.io/workout-trim/support.html |
@@ -160,10 +162,14 @@ How to test:
 
 ## Screenshots
 
-Five PNGs in `data/out/app-store/screenshots/` (not in git), 1320 × 2868, no alpha,
-from the iPhone 18 Pro Max simulator. Apple's current spec (fetched 2026-11-30)
-accepts 1260 × 2736, 1290 × 2796 or 1320 × 2868 for the "iPhone with Dynamic Island
-(large display)" set, and uses it for smaller iPhones when no other set is given.
+What was uploaded to App Store Connect on 2026-11-30: five PNGs in
+`data/out/app-store/screenshots-6.3/` (not in git), 1206 × 2622, no alpha, with the
+same file names as the 6.9" set. App Store Connect required the 6.1"/6.3" iPhone
+set and uses it for all iPhone sizes. They are resized from the 6.9" originals in
+`data/out/app-store/screenshots/` (1320 × 2868, no alpha, from the iPhone 18 Pro Max
+simulator), which is optional and was not uploaded. Apple's spec (fetched
+2026-11-30) also accepts 1260 × 2736 or 1290 × 2796 for the 6.9" ("iPhone with
+Dynamic Island, large display") set.
 
 | File | Shows |
 |---|---|
@@ -182,6 +188,8 @@ To redo them:
    which hides the simulator-only **Add demo ride** button.
 4. Capture each screen with `xcrun simctl io <UDID> screenshot data/work/<name>.png`,
    then strip alpha: `swift scripts/no-alpha.swift data/work/<name>.png data/out/app-store/screenshots/<name>.png`.
+5. Resize each to the 6.3" size that was uploaded:
+   `sips -z 2622 1206 data/out/app-store/screenshots/<name>.png --out data/out/app-store/screenshots-6.3/<name>.png`.
 
 iPhone Duo screenshots (1398 × 2034 outer, 2007 × 2853 inner) become required in
 April 2027 for apps built with the iOS 27.1 SDK or later; this build uses 27.2, so
