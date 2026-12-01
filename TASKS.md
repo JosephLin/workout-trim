@@ -18,6 +18,7 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 | 7 | Trim screen: drag-only lines, map moved up | `Sources/WorkoutTrimApp.swift`, `docs/app-store.md`, screenshots | done: merged | v1-app-fixes | #6 |
 | 8 | Map stays put while dragging | `Sources/WorkoutTrimApp.swift` | done: merged, steady on device | v1-app-fixes | #7 |
 | 9 | Xcode Cloud release workflow | `ci_scripts/`, `docs/release.md`, App Store Connect | done: build 2 green, 1.0 (2) Ready to Submit in TestFlight | xcode-cloud | #8, #9 |
+| 10 | App Store docs match the submission | `docs/app-store.md` | done: merged | app-store-docs | #10 |
 
 ## Details
 
@@ -64,10 +65,8 @@ workouts, effort score. Trimming the start was added to v1 at Joseph's request.
 
 ## Open questions
 
-- `docs/app-store.md` is stale on screenshots: App Store Connect now requires the
-  6.1"/6.3" set (1206 × 2622; copies in `data/out/app-store/screenshots-6.3/`), and
-  the 6.9" set is optional. Vision Pro shows the iPhone app as compatible and is on;
-  Joseph hasn't decided whether to keep it.
+- Vision Pro shows the iPhone app as compatible and is on; Joseph hasn't decided
+  whether to keep it.
 
 - Joseph's own ride: the original is deleted, so its pause events are gone. If the
   ride had pauses, the copy counts them as workout time. Possible fix: infer pauses
